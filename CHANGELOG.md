@@ -7,6 +7,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.2.0] - 2026-12-15
+
+### Added
+- **Signed releases with a pinned updater:** The app and installer are Authenticode-signed. The updater checks the installer's signature against the pinned LapRoute publisher certificate as well as its SHA-256 checksum, and keeps the file locked from the last check until it starts.
+- **Edit and replace routes:** Load a route into the form, change it and replace it in one step. If the new route fails, the original is put back.
+- **Undo a delete:** The result bar offers to restore the route you just deleted.
+- **Paste a route command:** Pasting a `route add` command fills every field.
+- **Network change notice:** A pill appears when adapters or addresses change, so you know to refresh.
+- **Saved preferences:** Theme, display scale and ping timeout are kept between sessions, and the form survives the Administrator relaunch (including an edit in progress).
+
+### Changed
+- Routes are read through the Windows IP Helper API, with `route print` as a fallback, and inactive persistent routes are shown.
+- Status colours, badges and the delete button use theme colours, so Light mode keeps its contrast.
+- The window works at narrow widths; title-bar extras hide as space runs out.
+- Shorter, sentence-case labels and calmer headings across Route Manager, Settings and About.
+
+### Fixed
+- A Replace that only changed the gateway could report success when nothing had changed.
+- A temporary route could be shown as persistent when a stored persistent route used the same prefix with another gateway.
+- `route.exe` failure text is treated as a failure even when its exit code is 0.
+- After a timed-out add that actually landed, Replace no longer restores the old route alongside the new one.
+- Prefix lengths such as `-0` or `+24` were accepted; `/0` with a non-zero destination is now an error.
+- A bad CIDR showed two errors; the settings file is now written atomically.
+
+---
+
 ## [2.1.0] - 2026-12-07
 
 ### Added
