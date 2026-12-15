@@ -1,0 +1,10 @@
+﻿{
+    "version":  "2.1.0",
+    "title":  "LapRoute 2.1.0",
+    "windowsSigning":  "developmentCertificate",
+    "releaseNotes":  "### Added\n- **Halvonia Fluent Desktop Redesign:** Migrated the entire desktop interface to Avalonia UI 11 and FluentAvalonia for crisp hardware-accelerated rendering, unified 32px form controls, monospace address columns, and vector iconography.\n- **3-Way Synchronized Theme \u0026 Auto-DPI Scaling:** Added synchronized **System Default**, **Dark**, and **Light** theme switching across the title bar toggle and Settings view, automatic display scaling adaptation for 125%–175%+ monitors, a header zoom pill, and keyboard shortcuts (`Ctrl +`, `Ctrl -`, `Ctrl 0`).\n- **Startup Auto-Update Check \u0026 Title-Bar Pill:** Automatically checks official releases after launch and displays a clickable **Update** pill in the title bar when a newer release is available.\n- **Hardened In-App Auto-Updater:** Added zero-API-rate-limit release manifest verification enforcing HTTPS origin locking, mandatory SHA-256 checksum validation, Windows executable signature verification, atomic staged downloads, and silent background upgrades.\n- **4-Card About \u0026 Changelog History View:** Added embedded offline release changelog history, incoming release note preview, support links, and Buy Me a Coffee integration.\n\n### Changed\n- **Non-Blocking Elevation Workflow:** Launches directly in safe read-only inspection mode so engineers can audit adapters, routing tables, pre-flight checks, and ICMP pings immediately, with one-click Administrator elevation when modifying kernel routes.\n\n---",
+    "publishedAt":  "2026-12-10T18:00:07.8282975Z",
+    "downloadUrl":  "https://github.com/LazyAutomatar/LapRoute/releases/download/v2.1.0/LapRoute_Setup.exe",
+    "sha256":  "51865bc00b5a13c54f00f6877f2dba4f5827e0d803f83f873208e52d46002457",
+    "fileSizeBytes":  42372704
+}
