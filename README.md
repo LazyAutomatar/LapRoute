@@ -2,7 +2,7 @@
 
 # LapRoute
 
-[![Version](https://img.shields.io/badge/version-2.1.0-0078D4.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.2.0-0078D4.svg)](CHANGELOG.md)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20%7C%20Server-555555.svg)](#downloads)
 [![Runtime](https://img.shields.io/badge/.NET-8.0%20Self--Contained-512BD4.svg)](#downloads)
 [![License](https://img.shields.io/badge/license-Freeware%20EULA-brightgreen.svg)](LICENSE.md)
@@ -25,12 +25,12 @@ Inspect active Windows IPv4 routing tables, validate subnet masks and gateway re
 <a id="changelog"></a>
 
 > [!NOTE]
-> **What's New in v2.1.0**
-> - **Halvonia Fluent Desktop Interface:** Rebuilt desktop experience with hardware-accelerated Fluent styling, standardized 32px controls, monospace IP/CIDR columns, and crisp vector iconography.
-> - **3-Way Theme Sync & Auto-DPI Scaling:** Synchronized **Follow System Mode**, **Dark Mode**, and **Light Mode** across the title bar and **Settings**, automatic display scaling for 125%–175%+ monitors, a header zoom pill, and <kbd>Ctrl</kbd> + <kbd>+</kbd> / <kbd>-</kbd> / <kbd>0</kbd> shortcuts.
-> - **Startup Auto-Update Check & Title-Bar Pill:** Automatically checks official releases on startup and reveals a clickable **Update** pill in the title bar when a newer release is published.
-> - **Hardened SHA-256 Auto-Updater:** Enforces HTTPS origin locking, mandatory SHA-256 checksum validation, Windows executable signature checks, and silent background upgrades.
-> - **Read-Only Launch with On-Demand Elevation:** Opens directly in non-destructive inspection mode with one-click Administrator elevation when adding or deleting kernel routes.
+> **What's New in v2.2.0**
+> - **Signed installer and pinned updater:** The setup package and app are Authenticode-signed. Updates install only when the SHA-256 checksum matches and the installer is signed by the LapRoute publisher certificate, and the file stays locked between the check and launch.
+> - **Safer add, replace and delete:** Every change is checked against a fresh read of the routing table, including the gateway. Replace rolls back only when the new route really is missing, and keeps its editing mode across the Administrator relaunch.
+> - **Stricter input checks:** Rejects signed or malformed prefix lengths, refuses `/0` for anything but `0.0.0.0`, warns when a CIDR overrides the mask field, and flags a gateway that is a subnet's network or broadcast address.
+> - **Accurate route table:** Reads routes through the Windows IP Helper API, shows inactive persistent routes, and keeps temporary and persistent routes with the same prefix apart.
+> - **Calmer, theme-aware interface:** Status colours follow Dark, Light and System themes; the window works down to narrow widths; settings and your form are kept between sessions.
 > - [View complete release history in the Changelog](CHANGELOG.md)
 
 ---
@@ -41,11 +41,11 @@ Inspect active Windows IPv4 routing tables, validate subnet masks and gateway re
 | :--- | :--- | :--- |
 | Inspect and filter active IPv4 routes | **Route Manager → Active Routing Table** | [Route classification, filters, and context actions](#multi-nic-routing-and-filtering) |
 | Validate a subnet mask or CIDR prefix | **Route Manager → Route Configuration** | [Pre-flight diagnostics matrix and quick CIDR pills](#pre-flight-diagnostics) |
-| Clone a NIC gateway or tune metric | **Route Manager → Target Interface (Adapter)** | [Use Adapter GW, metric priority, and `-p` persistence](#multi-nic-routing-and-filtering) |
+| Clone a NIC gateway or tune metric | **Route Manager → Target Interface (Adapter)** | [Use adapter gateway, metric priority, and `-p` persistence](#multi-nic-routing-and-filtering) |
 | Test gateway or target reachability | **Route Manager → Test Ping** | [ICMP latency checks and `.0` subnet protection](#icmp-path-diagnostics) |
 | Save custom routes for disaster recovery | **Route Manager → Export (.bat)** | [Elevation-guarded batch recovery script](#exports) |
 | Adjust theme, DPI zoom, or ping timeout | **Settings** | [3-way theme sync and high-DPI display scaling](#appearance-and-scaling) |
-| Preview release notes or verify updates | **About & System** | [Offline changelog history and SHA-256 updater](#review-changes-before-upgrading) |
+| Preview release notes or verify updates | **About** | [Offline changelog history and SHA-256 updater](#review-changes-before-upgrading) |
 
 ---
 
@@ -64,7 +64,7 @@ All Windows packages are **100% self-contained** and bundle the .NET 8 desktop r
 [View all releases and SHA-256 manifests](https://github.com/LazyAutomatar/LapRoute/releases)
 
 > [!TIP]
-> - **Appearance & Display Scaling:** Toggle **Dark / Light** mode from the title bar or choose **Follow System Mode** under **Settings → Appearance & Display Scaling**. Use <kbd>Ctrl</kbd> + <kbd>+</kbd>, <kbd>Ctrl</kbd> + <kbd>-</kbd>, <kbd>Ctrl</kbd> + <kbd>0</kbd>, or the header zoom pill to scale on high-DPI laptops.
+> - **Appearance & Display Scaling:** Toggle **Dark / Light** mode from the title bar or choose **Follow Windows** under **Settings → Appearance & Display Scaling**. Use <kbd>Ctrl</kbd> + <kbd>+</kbd>, <kbd>Ctrl</kbd> + <kbd>-</kbd>, <kbd>Ctrl</kbd> + <kbd>0</kbd>, or the header zoom pill to scale on high-DPI laptops.
 > - **Checksum Verification & SmartScreen:** Windows builds signed with a development certificate may display a SmartScreen prompt; click *More info → Run anyway* after verifying `Get-FileHash .\LapRoute_Setup.exe -Algorithm SHA256` against the official [`update_manifest.json`](https://github.com/LazyAutomatar/LapRoute/releases/download/v2.1.0/update_manifest.json).
 
 ---
@@ -83,9 +83,9 @@ All Windows packages are **100% self-contained** and bundle the .NET 8 desktop r
 The walkthrough below uses documentation IPv4 prefixes (`198.51.100.0/24` and `192.0.2.1`) from RFC 5737. Substitute the destination subnet and next-hop gateway for your own network environment.
 
 1. **Launch and Inspect Active Routes:** Open **Route Manager**. LapRoute reads active network adapters and kernel IPv4 routes immediately in safe read-only mode without requiring UAC elevation on startup.
-2. **Select Adapter & Define Target Route:** Choose a specific interface under **Target Interface (Adapter)** (or keep **Auto**), enter `198.51.100.0/24` in **Destination IP / CIDR**, and click **Use Adapter GW** (or enter `192.0.2.1`) in **Gateway IP**.
+2. **Select Adapter & Define Target Route:** Choose a specific interface under **Target Interface (Adapter)** (or keep **Auto**), enter `198.51.100.0/24` in **Destination IP / CIDR**, and click **Use adapter gateway** (or enter `192.0.2.1`) in **Gateway IP**.
 3. **Review Pre-Flight Diagnostics & Ping:** Check the **Pre-Flight Diagnostics** panel on the right to confirm mask contiguity, subnet reachability, and absence of route shadowing. Click **Test Ping** to verify ICMP reachability to the next-hop gateway.
-4. **Commit & Export Recovery Script:** Check **Persistent (-p)** if the route must survive reboots, set an optional **Metric (Opt)** priority (`1–9999`), and click **Add Route** (accepting UAC elevation if prompted). Click **Export (.bat)** to save a standalone recovery script.
+4. **Commit & Export Recovery Script:** Check **Persistent (-p)** if the route must survive reboots, set an optional **Metric (optional)** priority (`1–9999`), and click **Add Route** (accepting UAC elevation if prompted). Click **Export (.bat)** to save a standalone recovery script.
 
 > [!IMPORTANT]
 > **Enterprise Safety Policy:**
@@ -131,7 +131,7 @@ Before executing any change against the Windows IP stack, LapRoute evaluates all
 
 ## Appearance and display scaling
 
-- **3-Way Synchronized Theme Engine:** Switch between **Follow System Mode**, **Dark Mode**, and **Light Mode** from either the title-bar toggle pill or **Settings → Appearance & Display Scaling**. Changes sync bidirectionally with Windows OS theme transitions.
+- **3-Way Synchronized Theme Engine:** Switch between **Follow Windows**, **Dark**, and **Light** from either the title-bar toggle pill or **Settings → Appearance & Display Scaling**. Changes sync bidirectionally with Windows OS theme transitions.
 - **Automatic High-DPI Adaptation:** Automatically compensates on high-scaling displays (`>= 135%` → `85%` UI scale; `>= 175%` → `75%` UI scale) while offering manual presets (`75%`–`125%`) and on-the-fly zoom shortcuts (<kbd>Ctrl</kbd> + <kbd>+</kbd>, <kbd>Ctrl</kbd> + <kbd>-</kbd>, <kbd>Ctrl</kbd> + <kbd>0</kbd>).
 
 ---
@@ -162,10 +162,10 @@ route -p add 198.51.100.0 mask 255.255.255.0 192.0.2.1 METRIC 15
 
 ## Updates and release verification
 
-LapRoute checks the official GitHub Releases manifest silently 2 seconds after startup and displays an **Update vX.Y.Z** pill in the title bar when an upgrade is available. Clicking the pill opens **About & System**, where you can inspect incoming release notes, review the **Release Changelog & History**, and trigger **Review Update → Download & Install** (which enforces HTTPS origin locking to `LazyAutomatar/LapRoute`, mandatory SHA-256 digest verification, PE executable header checks, and silent background upgrades).
+LapRoute checks the official GitHub Releases manifest silently 2 seconds after startup and displays an **Update vX.Y.Z** pill in the title bar when an upgrade is available. Clicking the pill opens **About**, where you can inspect incoming release notes, review the **Release Changelog & History**, and trigger **Review Update → Download & Install** (which enforces HTTPS origin locking to `LazyAutomatar/LapRoute`, mandatory SHA-256 digest verification, an Authenticode signature check pinned to the LapRoute publisher certificate, PE executable header checks, and silent background upgrades).
 
 <details>
-<summary><b>View Settings, About & System, and the release changelog</b></summary>
+<summary><b>View Settings, About, and the release changelog</b></summary>
 
 | Dark | Light |
 |:---:|:---:|
@@ -183,7 +183,7 @@ LapRoute checks the official GitHub Releases manifest silently 2 seconds after s
 
 **LapRoute** is closed-source freeware created and maintained by **Yash Nalawde**. Personal and commercial use and redistribution of unmodified official binary packages are permitted under the [License](LICENSE.md) and [EULA](EULA.txt).
 
-- **Bug Reports & Feature Requests:** Include your LapRoute version, Windows build, and sanitized route details (`%APPDATA%\LapRoute\Logs\laproute.log` can be opened from **About & System → Open Application Logs Folder**).
+- **Bug Reports & Feature Requests:** Include your LapRoute version, Windows build, and sanitized route details (`%APPDATA%\LapRoute\Logs\laproute.log` can be opened from **About → Open logs folder**).
 - **Issue Tracker:** [GitHub Issues](https://github.com/LazyAutomatar/LapRoute/issues)
 - **Repository:** [LazyAutomatar/LapRoute](https://github.com/LazyAutomatar/LapRoute)
 - **Connect & Support:** [LinkedIn](https://www.linkedin.com/in/yash-nalawde) · [Buy Me a Coffee](https://buymeacoffee.com/yashn0303)
